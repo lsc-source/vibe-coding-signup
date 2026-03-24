@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>바이브코딩 교육 참가 신청 | dcamp</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #FF5E27;
+      --black:  #111111;
+      --white:  #FFFFFF;
+      --gray1:  #888888;
+      --gray2:  #444444;
+      --border: rgba(255,255,255,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--black);
+      border-bottom: 1px solid var(--border);
+      height: 60px;
+      display: flex;
+      align-items: center;
+      padding: 0 32px;
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .logo-d {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -0.04em;
+    }
+
+    .logo-d span { color: var(--orange); }
+
+    .header-right {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray1);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 80px 32px 72px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* 반복 텍스트 배경 패턴 */
+    .hero-bg-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0.06;
+      white-space: nowrap;
+    }
+
+    .hero-bg-text span {
+      display: block;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--white);
+      text-transform: uppercase;
+      animation: marquee 24s linear infinite;
+    }
+
+    .hero-bg-text span:nth-child(even) {
+      animation-direction: reverse;
+      animation-duration: 30s;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 28px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--orange);
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 80px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      color: var(--white);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 .highlight {
+      color: var(--orange);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--gray1);
+      line-height: 1.7;
+      max-width: 500px;
+      margin-bottom: 48px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      max-width: 700px;
+    }
+
+    @media (max-width: 640px) {
+      .info-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .info-cell {
+      background: var(--black);
+      padding: 20px 20px;
+    }
+
+    .info-cell .cell-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
+
+    .info-cell .cell-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+
+    /* ── Form section ── */
+    .form-section {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+
+    .section-heading {
+      margin-bottom: 36px;
+    }
+
+    .section-heading .label-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+
+    .section-heading h2 {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+
+    /* Form card */
+    .form-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .form-card-inner {
+      padding: 36px 32px;
+    }
+
+    @media (max-width: 480px) { .form-card-inner { padding: 24px 20px; } }
+
+    .form-group { margin-bottom: 20px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gray1);
+      margin-bottom: 8px;
+    }
+
+    .field-label .req { color: var(--orange); margin-left: 2px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 15px;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    input::placeholder, textarea::placeholder { color: var(--gray2); }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--orange);
+      background: rgba(255,94,39,0.06);
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      background-color: rgba(255,255,255,0.04);
+    }
+
+    select option { background: #1a1a1a; color: #fff; }
+
+    textarea { resize: vertical; min-height: 96px; }
+
+    /* Radio pills */
+    .option-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .option-item { position: relative; }
+
+    .option-item input {
+      position: absolute;
+      opacity: 0;
+      width: 0; height: 0;
+    }
+
+    .option-item label {
+      display: inline-block;
+      padding: 7px 16px;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray1);
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .option-item label:hover { border-color: var(--orange); color: var(--orange); }
+
+    .option-item input:checked + label {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+
+    /* Checkbox list */
+    .check-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .check-item { position: relative; }
+
+    .check-item input[type="checkbox"] {
+      position: absolute;
+      opacity: 0; width: 0; height: 0;
+    }
+
+    .check-item label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray1);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .check-item label .chk-box {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .check-item label .chk-box svg {
+      display: none;
+      width: 10px; height: 10px;
+    }
+
+    .check-item label:hover { border-color: var(--orange); color: var(--white); }
+
+    .check-item input:checked + label {
+      border-color: var(--orange);
+      color: var(--white);
+      background: rgba(255,94,39,0.08);
+    }
+
+    .check-item input:checked + label .chk-box {
+      background: var(--orange);
+      border-color: var(--orange);
+    }
+
+    .check-item input:checked + label .chk-box svg { display: block; }
+
+    /* Submit area */
+    .form-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 32px;
+      background: rgba(255,255,255,0.02);
+    }
+
+    @media (max-width: 480px) { .form-footer { padding: 24px 20px; } }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--orange);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 16px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .submit-btn:hover { background: #e54e1b; }
+    .submit-btn:active { transform: scale(0.99); }
+    .submit-btn:disabled { background: var(--gray2); cursor: not-allowed; transform: none; }
+
+    .privacy-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--gray2);
+      margin-top: 14px;
+    }
+
+    .err { font-size: 12px; color: #FF6B6B; margin-top: 5px; display: none; }
+
+    .divider-line {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 24px 0;
+    }
+
+    /* ── Success overlay ── */
+    #success-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 24px;
+    }
+
+    #success-overlay.show { display: flex; }
+
+    .success-box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 52px 48px;
+      max-width: 400px;
+      width: 100%;
+      background: #1a1a1a;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--orange);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 24px;
+      animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes pop {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    .success-box h2 {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .success-box p {
+      font-size: 14px;
+      color: var(--gray1);
+      line-height: 1.7;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer .foot-logo {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      text-decoration: none;
+    }
+
+    footer .foot-logo span { color: var(--orange); }
+
+    footer p {
+      font-size: 12px;
+      color: var(--gray2);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Success overlay -->
+<div id="success-overlay">
+  <div class="success-box">
+    <div class="success-icon">✓</div>
+    <h2>신청이 완료됐습니다!</h2>
+    <p>곧 안내 메일을 보내드릴게요.<br>바이브코딩 교육에서 뵙겠습니다.</p>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-inner">
+    <a href="https://dcamp.kr" target="_blank" class="logo">
+      <span class="logo-d">d<span>camp</span></span>
+    </a>
+    <span class="header-right">Vibe Coding 2026</span>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <!-- 배경 반복 텍스트 -->
+  <div class="hero-bg-text" aria-hidden="true">
+    <span>VIBE CODING &nbsp; VIBE CODING &nbsp; VIBE CODING &nbsp; VIBE CODING &nbsp; VIBE CODING &nbsp; VIBE CODING &nbsp; VIBE CODING &nbsp; VIBE CODING &nbsp; VIBE CODING &nbsp; VIBE CODING &nbsp;</span>
+    <span>dcamp &nbsp; AI CODING &nbsp; dcamp &nbsp; AI CODING &nbsp; dcamp &nbsp; AI CODING &nbsp; dcamp &nbsp; AI CODING &nbsp; dcamp &nbsp; AI CODING &nbsp; dcamp &nbsp; AI CODING &nbsp;</span>
+    <span>VIBE CODING &nbsp; VIBE CODING &nbsp; VIBE CODING &nbsp; VIBE CODING &nbsp; VIBE CODING &nbsp; VIBE CODING &nbsp; VIBE CODING &nbsp; VIBE CODING &nbsp; VIBE CODING &nbsp; VIBE CODING &nbsp;</span>
+    <span>NEXT GROWTH &nbsp; NEXT GROWTH &nbsp; NEXT GROWTH &nbsp; NEXT GROWTH &nbsp; NEXT GROWTH &nbsp; NEXT GROWTH &nbsp; NEXT GROWTH &nbsp; NEXT GROWTH &nbsp;</span>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">스타트업 성장 파트너 dcamp</div>
+    <h1>
+      VIBE
+      <span class="highlight">CODING</span>
+    </h1>
+    <p class="hero-sub">
+      AI 도구로 아이디어를 즉시 코드로.<br>
+      dcamp가 함께하는 실전 바이브코딩 교육에 참가하세요.
+    </p>
+    <div class="info-grid">
+      <div class="info-cell">
+        <div class="cell-label">Date</div>
+        <div class="cell-value">3월 24일 (화)</div>
+      </div>
+      <div class="info-cell">
+        <div class="cell-label">Time</div>
+        <div class="cell-value">14:00 – 18:00</div>
+      </div>
+      <div class="info-cell">
+        <div class="cell-label">Venue</div>
+        <div class="cell-value">dcamp</div>
+      </div>
+      <div class="info-cell">
+        <div class="cell-label">Capacity</div>
+        <div class="cell-value">선착순 30명</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Form -->
+<section class="form-section">
+  <div class="section-heading">
+    <div class="label-tag">Application</div>
+    <h2>참가 신청서</h2>
+  </div>
+
+  <div class="form-card">
+    <div class="form-card-inner">
+      <form id="apply-form" novalidate>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="field-label">이름<span class="req">*</span></label>
+            <input type="text" name="name" placeholder="홍길동" />
+            <div class="err" id="err-name">이름을 입력해주세요.</div>
+          </div>
+          <div class="form-group">
+            <label class="field-label">연락처<span class="req">*</span></label>
+            <input type="tel" name="phone" placeholder="010-0000-0000" />
+            <div class="err" id="err-phone">연락처를 입력해주세요.</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label">이메일<span class="req">*</span></label>
+          <input type="email" name="email" placeholder="example@email.com" />
+          <div class="err" id="err-email">올바른 이메일을 입력해주세요.</div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="field-label">소속 / 회사명</label>
+            <input type="text" name="organization" placeholder="회사명 또는 학교명" />
+          </div>
+          <div class="form-group">
+            <label class="field-label">직무 / 역할</label>
+            <select name="role">
+              <option value="">선택해주세요</option>
+              <option>개발자</option>
+              <option>디자이너</option>
+              <option>기획자 / PM</option>
+              <option>마케터</option>
+              <option>학생</option>
+              <option>창업자 / 대표</option>
+              <option>기타</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label">코딩 경험 수준</label>
+          <div class="option-group">
+            <div class="option-item">
+              <input type="radio" name="coding_level" id="lv0" value="없음" checked />
+              <label for="lv0">없음</label>
+            </div>
+            <div class="option-item">
+              <input type="radio" name="coding_level" id="lv1" value="초급" />
+              <label for="lv1">초급</label>
+            </div>
+            <div class="option-item">
+              <input type="radio" name="coding_level" id="lv2" value="중급" />
+              <label for="lv2">중급</label>
+            </div>
+            <div class="option-item">
+              <input type="radio" name="coding_level" id="lv3" value="고급" />
+              <label for="lv3">고급</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label">관심 주제 (복수 선택)</label>
+          <div class="check-list">
+            <div class="check-item">
+              <input type="checkbox" id="t1" name="interest" value="웹/앱 프로토타입 개발" />
+              <label for="t1">
+                <span class="chk-box">
+                  <svg viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                웹/앱 프로토타입 빠르게 만들기
+              </label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="t2" name="interest" value="AI 도구 활용법" />
+              <label for="t2">
+                <span class="chk-box">
+                  <svg viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                AI 코딩 도구 활용법 (Claude, Cursor 등)
+              </label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="t3" name="interest" value="업무 자동화" />
+              <label for="t3">
+                <span class="chk-box">
+                  <svg viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                업무 자동화 & 생산성 향상
+              </label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="t4" name="interest" value="사이드 프로젝트" />
+              <label for="t4">
+                <span class="chk-box">
+                  <svg viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                사이드 프로젝트 실전 제작
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label">참가 동기 또는 기대하는 점</label>
+          <textarea name="motivation" placeholder="어떤 것을 배우고 싶으신가요?"></textarea>
+        </div>
+
+      </form>
+    </div>
+
+    <div class="form-footer">
+      <button type="submit" form="apply-form" class="submit-btn" id="submit-btn">신청하기 →</button>
+      <p class="privacy-note">입력하신 정보는 교육 운영 목적으로만 사용되며, 제3자에게 제공되지 않습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <a href="https://dcamp.kr" target="_blank" class="foot-logo">d<span>camp</span></a>
+    <p>© 2026 은행권청년창업재단 dcamp · 서울특별시 강남구 역삼로 180</p>
+  </div>
+</footer>
+
+<script>
+  // ============================================================
+  // Google Apps Script 웹앱 URL을 여기에 붙여넣으세요
+  // ============================================================
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxgHIjaCzsXn42m2eET_x4XQjoOhLX1Jd5OLvxV1TxMnIGVeUYw0j1PknZ-LTm9toO4oA/exec";
+
+  const form = document.getElementById("apply-form");
+  const btn  = document.getElementById("submit-btn");
+
+  function setErr(id, show) {
+    document.getElementById(id).style.display = show ? "block" : "none";
+  }
+
+  function validate() {
+    const name  = form.name.value.trim();
+    const phone = form.phone.value.trim();
+    const email = form.email.value.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    setErr("err-name",  !name);
+    setErr("err-phone", !phone);
+    setErr("err-email", !emailOk);
+    return name && phone && emailOk;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    const interests = [...form.querySelectorAll('input[name="interest"]:checked')]
+      .map(cb => cb.value).join(", ");
+
+    const data = {
+      timestamp:    new Date().toLocaleString("ko-KR"),
+      name:         form.name.value.trim(),
+      phone:        form.phone.value.trim(),
+      email:        form.email.value.trim(),
+      organization: form.organization.value.trim(),
+      role:         form.role.value,
+      coding_level: form.coding_level.value,
+      interest:     interests,
+      motivation:   form.motivation.value.trim(),
+    };
+
+    if (SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_URL_HERE") {
+      console.log("제출 데이터:", data);
+      alert("⚠️ SCRIPT_URL을 설정해주세요. (콘솔에서 데이터 확인 가능)");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "제출 중...";
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method:  "POST",
+        mode:    "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body:    JSON.stringify(data),
+      });
+      document.getElementById("success-overlay").classList.add("show");
+    } catch {
+      alert("제출 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+      btn.disabled = false;
+      btn.textContent = "신청하기 →";
+    }
+  });
+</script>
+
+</body>
+</html>
